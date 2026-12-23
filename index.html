@@ -323,11 +323,14 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     return lettera;
   }));
 
-  // Menù: ogni riga appare quando entra nello schermo
+  // Menù: ogni riga appare quando entra nello schermo. Con uno scorrimento veloce si possono saltare
+  // delle righe, quindi ogni riga vista mostra anche tutte quelle che la precedono.
+  const righe = [];
   const vista = new IntersectionObserver((voci) => {
     for (const { isIntersecting, target } of voci) {
       if (!isIntersecting) continue;
-      target.classList.add("visto");
+      const fine = target.matches(".prenota") ? righe.length : righe.indexOf(target) + 1;
+      for (const riga of righe.slice(0, fine)) riga.classList.add("visto");
       vista.unobserve(target);
     }
   }, { rootMargin: "0px 0px -6% 0px" });
@@ -335,9 +338,11 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     gruppo.querySelectorAll("h2, h3, .offerta, li, .sorbetto").forEach((riga, i) => {
       riga.classList.add("appare");
       riga.style.setProperty("--i", i);
+      righe.push(riga);
       vista.observe(riga);
     });
   }
+  vista.observe(document.querySelector(".prenota"));
 
   bollicine();
 }
