@@ -38,7 +38,7 @@ ul,ol{list-style:none;padding:0}
 .bottone:hover{background:var(--oro-chiaro);border-color:var(--oro-chiaro)}
 .vuoto{background:transparent;border-color:currentColor;color:var(--chiaro)}
 .vuoto:hover{background:var(--chiaro);border-color:var(--chiaro);color:var(--nero)}
-.piccolo{padding:.7em 1.3em}
+.piccolo{position:relative;z-index:3;padding:.7em 1.3em}
 
 /* Apertura */
 .hero{position:relative;display:flex;flex-direction:column;min-height:min(100svh,68rem);padding:1.25rem var(--lato) clamp(2rem,4vw,3.5rem);overflow:hidden}
@@ -53,6 +53,24 @@ h1{color:var(--oro)}
 /* Foto specchiata: il lato tagliato dei calici coincide con il bordo dello schermo */
 .brindisi{position:absolute;right:0;bottom:0;width:auto;height:calc(100% - 7rem);transform:scaleX(-1);animation:sali 1.1s cubic-bezier(.16,1,.3,1) both}
 @keyframes sali{from{transform:translateY(9%) scaleX(-1)}}
+
+.bollicine{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Animazioni: attive solo se il JavaScript gira e l'utente non ha chiesto meno movimento */
+.anima .lettera{display:inline-block;animation:entra .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*45ms)}
+.anima .sottotitolo,.anima .info{animation:entra .9s cubic-bezier(.16,1,.3,1) .5s both}
+.anima .info{animation-delay:.65s}
+@keyframes entra{from{opacity:0;transform:translateY(2.5rem)}}
+.anima .appare{opacity:0;transform:translateY(1.75rem);transition:opacity .7s,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*80ms)}
+.anima .appare.visto{opacity:1;transform:none}
+.contatore .scatto{animation:scatto .28s ease-out}
+@keyframes scatto{40%{transform:scale(1.45)}}
+.bottone:active{transform:scale(.97)}
+@supports (animation-timeline:view()){
+  /* ritaglia solo lo sfondo ai lati: il modulo non si sposta mai */
+  .anima .prenota{animation:apre linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes apre{from{clip-path:inset(0 3% round 2.75rem)}to{clip-path:inset(0 0 round 2.75rem)}}
+}
 
 /* Menù */
 .menu{padding:clamp(4rem,9vw,8.5rem) var(--lato)}
@@ -88,7 +106,7 @@ textarea{display:block;resize:vertical}
 .contatore{display:grid;grid-template-columns:3rem minmax(0,1fr) 3rem;border:1.5px solid var(--nero);border-radius:var(--raggio);background:#fff6df}
 .contatore input{min-height:calc(3.5rem - 3px);padding:0;border:0;background:none;text-align:center;font-weight:600;-moz-appearance:textfield;appearance:textfield}
 .contatore input::-webkit-inner-spin-button,.contatore input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.contatore button{border:0;border-radius:var(--raggio);background:none;color:inherit;font-family:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.contatore button{position:relative;z-index:1;border:0;border-radius:var(--raggio);background:none;color:inherit;font-family:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
 .contatore button:hover{background:var(--oro-chiaro)}
 .consenso{display:grid;grid-template-columns:1.5rem 1fr;gap:.75rem;cursor:pointer}
 .consenso input{width:1.5rem;height:1.5rem;min-height:0;margin:.1rem 0 0;accent-color:var(--nero)}
@@ -112,12 +130,12 @@ address strong{color:var(--oro);font-weight:600}
   .titolo{margin-top:.25em;font-size:18vw}
   .sottotitolo{margin-top:.35em}
   .info{gap:1.5rem;margin-top:0;padding-top:1rem}
-  .brindisi{position:relative;align-self:flex-end;width:min(100% + var(--lato),34rem);height:auto;margin:.5rem calc(var(--lato)*-1) 0 0}
+  .brindisi{mix-blend-mode:normal;position:relative;align-self:flex-end;width:min(100% + var(--lato),34rem);height:auto;margin:.5rem calc(var(--lato)*-1) 0 0}
   .menu-testata,.portate,.prenota-interno{grid-template-columns:minmax(0,1fr)}
   .offerta{grid-template-columns:minmax(0,1fr);gap:1rem}
   .azioni .bottone{flex:1 1 auto;padding-inline:.9em;font-size:1rem;white-space:nowrap}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bottone{transition:none}.brindisi{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bottone{transition:none}.brindisi,.contatore .scatto{animation:none}}
 </style>
 </head>
 <body>
@@ -134,7 +152,8 @@ address strong{color:var(--oro);font-weight:600}
       <a class="bottone vuoto" href="#menu">Leggi il menù</a>
     </div>
   </div>
-  <img class="brindisi" src="assets/brindisi.webp" width="630" height="1040" alt="Due calici di spumante che brindano sopra un filetto di manzo con tartufo" fetchpriority="high">
+  <img class="brindisi" src="assets/brindisi.webp?v=2" width="630" height="1040" alt="Due calici di spumante che brindano sopra un filetto di manzo con tartufo" fetchpriority="high">
+  <canvas class="bollicine" aria-hidden="true"></canvas>
 </header>
 
 <main>
@@ -284,6 +303,122 @@ for (const tasto of modulo.querySelectorAll("[data-passo]")) {
     const { persone } = modulo.elements;
     const valore = (Number(persone.value) || 0) + Number(tasto.dataset.passo);
     persone.value = Math.min(Math.max(valore, Number(persone.min)), Number(persone.max));
+    persone.classList.remove("scatto");
+    void persone.offsetWidth;
+    persone.classList.add("scatto");
+  });
+}
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("anima");
+
+  // Titolo: una lettera alla volta. L'etichetta mantiene la parola intera per chi usa un lettore di schermo.
+  const titolo = document.querySelector(".titolo");
+  titolo.parentElement.setAttribute("aria-label", titolo.parentElement.textContent);
+  titolo.replaceChildren(...[...titolo.textContent].map((carattere, i) => {
+    const lettera = document.createElement("span");
+    lettera.className = "lettera";
+    lettera.style.setProperty("--i", i);
+    lettera.textContent = carattere;
+    return lettera;
+  }));
+
+  // Menù: ogni riga appare quando entra nello schermo
+  const vista = new IntersectionObserver((voci) => {
+    for (const { isIntersecting, target } of voci) {
+      if (!isIntersecting) continue;
+      target.classList.add("visto");
+      vista.unobserve(target);
+    }
+  }, { rootMargin: "0px 0px -6% 0px" });
+  for (const gruppo of document.querySelectorAll(".menu-testata, .portate > section")) {
+    gruppo.querySelectorAll("h2, h3, .offerta, li, .sorbetto").forEach((riga, i) => {
+      riga.classList.add("appare");
+      riga.style.setProperty("--i", i);
+      vista.observe(riga);
+    });
+  }
+
+  bollicine();
+}
+
+// Bollicine che salgono dal punto in cui i calici si toccano; un tocco sull'apertura ne libera altre.
+function bollicine() {
+  const hero = document.querySelector(".hero");
+  const foto = hero.querySelector(".brindisi");
+  const tela = hero.querySelector(".bollicine");
+  const ctx = tela.getContext("2d");
+  const casuale = (min, max) => min + Math.random() * (max - min);
+  let bolle = [], larghezza = 0, altezza = 0, ultimo = 0, attesa = 0, richiesta = 0;
+
+  const misura = () => {
+    const dpr = Math.min(devicePixelRatio, 1.5);
+    larghezza = hero.clientWidth;
+    altezza = hero.clientHeight;
+    tela.width = larghezza * dpr;
+    tela.height = altezza * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  // posizione del brindisi nella foto specchiata, in frazioni di larghezza e altezza
+  const brindisi = () => [foto.offsetLeft + foto.offsetWidth * 0.64, foto.offsetTop + foto.offsetHeight * 0.18];
+  const aggiungi = (x, y, forza) => bolle.push({
+    x, y,
+    vx: casuale(-26, 26) * forza,
+    vy: casuale(-95, -45) * forza,
+    raggio: casuale(1.2, 4.6),
+    fase: casuale(0, 6),
+    eta: 0,
+    vita: casuale(2.2, 4.6),
+  });
+  const spruzzo = (x, y) => { for (let i = 0; i < 34; i++) aggiungi(x, y, casuale(1, 3.4)); };
+
+  function passo(ora) {
+    const dt = Math.min((ora - ultimo) / 1000, 0.05);
+    ultimo = ora;
+    attesa -= dt;
+    if (attesa <= 0) {
+      const [x, y] = brindisi();
+      aggiungi(x + casuale(-14, 14), y, 1);
+      attesa = casuale(0.07, 0.2);
+    }
+    ctx.clearRect(0, 0, larghezza, altezza);
+    bolle = bolle.filter((b) => (b.eta += dt) < b.vita && b.y > -10).slice(-160);
+    // su telefono svaniscono prima di arrivare ai testi sopra la foto
+    const bordoTesti = getComputedStyle(foto).position === "relative" ? foto.offsetTop : -Infinity;
+    for (const b of bolle) {
+      b.vx *= 1 - 0.9 * dt;
+      b.vy += (-62 - b.vy) * 1.4 * dt;
+      b.x += (b.vx + Math.sin(b.eta * 3 + b.fase) * 9) * dt;
+      b.y += b.vy * dt;
+      ctx.globalAlpha = Math.min(b.eta * 5, 1, (b.vita - b.eta) * 1.2, Math.max((b.y - bordoTesti + 8) / 45, 0)) * 0.9;
+      ctx.strokeStyle = "#ffdf94";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.raggio, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#fff8e4";
+      ctx.beginPath();
+      ctx.arc(b.x - b.raggio * 0.35, b.y - b.raggio * 0.35, b.raggio * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    richiesta = requestAnimationFrame(passo);
+  }
+
+  misura();
+  new ResizeObserver(misura).observe(hero);
+  // fermo quando l'apertura non è sullo schermo, per non consumare batteria
+  new IntersectionObserver(([voce]) => {
+    cancelAnimationFrame(richiesta);
+    if (voce.isIntersecting) {
+      ultimo = performance.now();
+      richiesta = requestAnimationFrame(passo);
+    }
+  }).observe(hero);
+  setTimeout(() => spruzzo(...brindisi()), 750);
+  hero.addEventListener("click", (evento) => {
+    if (evento.target.closest("a")) return;
+    const bordo = hero.getBoundingClientRect();
+    spruzzo(evento.clientX - bordo.left, evento.clientY - bordo.top);
   });
 }
 </script>
