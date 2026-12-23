@@ -4,40 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capodanno Gran Galà | L’Écurie Milano</title>
-<meta name="description" content="Cena di Capodanno a L’Écurie, Bastioni di Porta Volta 5, Milano. Menù completo 120 €. Prenotazione con bonifico di 50 €.">
-<meta name="theme-color" content="#050404">
+<meta name="description" content="Cena di Capodanno a L’Écurie, Bastioni di Porta Volta 5, Milano. Menù completo 120&nbsp;€. Prenotazione con bonifico di 50&nbsp;€.">
+<meta name="theme-color" content="#0a0907">
 <meta property="og:title" content="Capodanno Gran Galà | L’Écurie Milano">
-<meta property="og:description" content="31 dicembre 2026, Bastioni di Porta Volta 5. Menù completo 120 €.">
+<meta property="og:description" content="31 dicembre 2026, Bastioni di Porta Volta 5. Menù completo 120&nbsp;€.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <link rel="icon" href="assets/logo.webp">
-<link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="hero">
-  <canvas class="fuochi" aria-hidden="true"></canvas>
-  <img class="brindisi" src="assets/brindisi.webp" width="630" height="1040" alt="Due calici di spumante che brindano sopra un filetto di manzo con tartufo" fetchpriority="high">
-  <div class="hero-testo">
+  <div class="barra">
     <img class="logo" src="assets/logo.webp" width="128" height="116" alt="L’Écurie Restaurant &amp; More">
-    <h1><span class="oro">Capodanno</span> <span class="corsivo">Gran Galà</span></h1>
+    <a class="bottone piccolo" href="#prenota">Prenota</a>
+  </div>
+  <h1><span class="titolo">Capodanno</span> <span class="sottotitolo">Gran Galà</span></h1>
+  <div class="info">
     <p class="quando">Giovedì 31 dicembre 2026<br>Bastioni di Porta Volta 5, Milano</p>
     <div class="azioni">
       <a class="bottone" href="#prenota">Prenota il tuo tavolo</a>
-      <a class="link" href="#menu">Leggi il menù</a>
+      <a class="bottone vuoto" href="#menu">Leggi il menù</a>
     </div>
   </div>
+  <img class="brindisi" src="assets/brindisi.webp" width="630" height="1040" alt="Due calici di spumante che brindano sopra un filetto di manzo con tartufo" fetchpriority="high">
 </header>
 
 <main>
   <section class="menu" id="menu" aria-labelledby="titolo-menu">
     <div class="menu-testata">
-      <h2 id="titolo-menu">Menù di Capodanno</h2>
-      <div class="cornice">
-        <p class="cornice-titolo">Menù completo</p>
-        <p class="prezzo">120 €</p>
-        <p>Inclusi: antipasti, primo a scelta, sorbetto, secondo a scelta, dolce, coperto, acqua e caffè.</p>
-        <p><strong>1 bottiglia di vino ogni 2 persone.</strong></p>
+      <h2 id="titolo-menu">Il menù</h2>
+      <div class="offerta">
+        <p class="prezzo">120&nbsp;€</p>
+        <div>
+          <p><strong>Menù completo.</strong> Inclusi: antipasti, primo a scelta, sorbetto, secondo a scelta, dolce, coperto, acqua e caffè.</p>
+          <p class="vino">1 bottiglia di vino ogni 2 persone</p>
+        </div>
       </div>
     </div>
 
@@ -51,8 +54,7 @@
         </ul>
       </section>
       <section>
-        <h3>Primi</h3>
-        <p class="scelta">Uno a scelta</p>
+        <h3>Primi <span class="scelta">uno a scelta</span></h3>
         <ul>
           <li>Risotto capasanta, lime e scampi</li>
           <li>Pacchero, vellutata di pomodorini gialli e rossi e tartare di manzo</li>
@@ -60,8 +62,7 @@
         <p class="sorbetto">Poi, per tutti: sorbetto al limone e menta</p>
       </section>
       <section>
-        <h3>Secondi</h3>
-        <p class="scelta">Uno a scelta</p>
+        <h3>Secondi <span class="scelta">uno a scelta</span></h3>
         <ul>
           <li>Filetto di manzo bardato con riduzione al vino rosso</li>
           <li>Coda d’astice, rum e buccia d’arancia</li>
@@ -80,11 +81,11 @@
   <section class="prenota" id="prenota" aria-labelledby="titolo-prenota">
     <div class="prenota-interno">
       <div class="condizioni">
-        <h2 id="titolo-prenota">Per prenotare serve un bonifico di <span>50 €</span></h2>
+        <h2 id="titolo-prenota">Per prenotare serve un bonifico di <span>50&nbsp;€</span></h2>
         <ol>
           <li>Compila il modulo e inviaci la richiesta.</li>
           <li>Ti rispondiamo con la disponibilità e l’IBAN per il bonifico.</li>
-          <li>Fai il bonifico di 50 €. Quando lo riceviamo, il tavolo è confermato.</li>
+          <li>Fai il bonifico di 50&nbsp;€. Quando lo riceviamo, il tavolo è confermato.</li>
         </ol>
         <p>Preferisci parlarne a voce? Chiama il <a href="tel:+393759856936">375 985 6936</a>.</p>
       </div>
@@ -101,7 +102,11 @@
           </div>
           <div class="campo">
             <label for="persone">Persone</label>
-            <input id="persone" name="persone" type="number" inputmode="numeric" min="1" max="99" value="2" required>
+            <div class="contatore">
+              <button type="button" data-passo="-1" aria-label="Una persona in meno">−</button>
+              <input id="persone" name="persone" type="number" inputmode="numeric" min="1" max="99" value="2" required>
+              <button type="button" data-passo="1" aria-label="Una persona in più">+</button>
+            </div>
           </div>
         </div>
         <div class="campo">
@@ -114,11 +119,11 @@
         </div>
         <label class="consenso">
           <input type="checkbox" name="bonifico" required>
-          <span>Ho capito che la prenotazione è confermata solo dopo il bonifico di 50 €.</span>
+          <span>Ho capito che la prenotazione è confermata solo dopo il bonifico di 50&nbsp;€.</span>
         </label>
         <div class="invio">
           <button class="bottone scuro" type="submit" value="whatsapp">Invia con WhatsApp</button>
-          <button class="bottone contorno" type="submit" value="email">Invia per email</button>
+          <button class="bottone vuoto" type="submit" value="email">Invia per email</button>
         </div>
         <p class="esito" id="esito" role="status"></p>
         <noscript><p>Per inviare la richiesta scrivi a ecurierestaurantmilano@gmail.com o chiama il 375 985 6936.</p></noscript>

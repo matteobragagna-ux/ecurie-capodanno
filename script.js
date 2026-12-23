@@ -29,72 +29,10 @@ modulo.addEventListener("submit", (evento) => {
   }
 });
 
-// Fuochi d'artificio: si aprono una volta e restano fermi, come in una foto a lunga esposizione.
-const tela = document.querySelector(".fuochi");
-const ctx = tela.getContext("2d");
-const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const casuale = (min, max) => min + Math.random() * (max - min);
-
-const crea = (x, y, raggio, ritardo) => ({
-  x, y, raggio, ritardo,
-  scie: Array.from({ length: 80 }, () => ({
-    angolo: casuale(0, Math.PI * 2),
-    lunghezza: casuale(0.35, 1),
-    luce: casuale(0.25, 0.9),
-  })),
-});
-// x e y sono frazioni della tela, il raggio è una frazione del lato di riferimento
-const largo = [crea(0.93, 0.13, 0.27, 0), crea(0.72, 0.05, 0.16, 350), crea(1, 0.82, 0.17, 650)];
-const stretto = [crea(0.04, 0.05, 0.34, 0), crea(0.97, 0.1, 0.28, 350)];
-const DURATA = 1500;
-
-function disegna(tempo) {
-  const { clientWidth: w, clientHeight: h } = tela;
-  const dpr = Math.min(devicePixelRatio, 2);
-  if (tela.width !== Math.round(w * dpr) || tela.height !== Math.round(h * dpr)) {
-    tela.width = Math.round(w * dpr);
-    tela.height = Math.round(h * dpr);
-  }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
-  ctx.globalCompositeOperation = "lighter";
-  ctx.lineCap = "round";
-  const mobile = w <= 1000;
-  for (const f of mobile ? stretto : largo) {
-    const p = Math.min(Math.max((tempo - f.ritardo) / DURATA, 0), 1);
-    if (!p) continue;
-    const apertura = 1 - (1 - p) ** 3;
-    const lato = mobile ? w : h;
-    const cx = f.x * w, cy = f.y * (mobile ? w * 1.6 : h);
-    for (const s of f.scie) {
-      const r = f.raggio * lato * s.lunghezza * apertura;
-      const caduta = r * r * 0.0009;
-      const punto = (k) => [cx + Math.cos(s.angolo) * r * k, cy + Math.sin(s.angolo) * r * k + caduta * k * k];
-      const [x1, y1] = punto(0.18), [x2, y2] = punto(0.6), [x3, y3] = punto(1);
-      const g = ctx.createLinearGradient(x1, y1, x3, y3);
-      g.addColorStop(0, "rgba(190,110,30,0)");
-      g.addColorStop(1, `rgba(250,195,95,${s.luce * 0.75})`);
-      ctx.strokeStyle = g;
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.quadraticCurveTo(x2, y2, x3, y3);
-      ctx.stroke();
-      ctx.fillStyle = `rgba(255,232,170,${s.luce})`;
-      ctx.beginPath();
-      ctx.arc(x3, y3, 1.3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
+for (const tasto of modulo.querySelectorAll("[data-passo]")) {
+  tasto.addEventListener("click", () => {
+    const { persone } = modulo.elements;
+    const valore = (Number(persone.value) || 0) + Number(tasto.dataset.passo);
+    persone.value = Math.min(Math.max(valore, Number(persone.min)), Number(persone.max));
+  });
 }
-
-const FINE = DURATA + 650;
-let inizio;
-function anima(ora) {
-  inizio ??= ora;
-  disegna(ora - inizio);
-  if (ora - inizio < FINE) requestAnimationFrame(anima);
-}
-if (fermo) disegna(FINE);
-else requestAnimationFrame(anima);
-addEventListener("resize", () => disegna(FINE));
