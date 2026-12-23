@@ -1,0 +1,108 @@
+@font-face{font-family:"Playfair Display";src:url(assets/fonts/playfair-display.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alex Brush";src:url(assets/fonts/alex-brush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Archivo Narrow";src:url(assets/fonts/archivo-narrow-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Archivo Narrow";src:url(assets/fonts/archivo-narrow-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --nero:#050404;
+  --oro:#dba543;
+  --oro-chiaro:#f7dc8b;
+  --chiaro:#f6f1e7;
+  --lato:clamp(1.25rem,5vw,5rem);
+  --titoli:"Playfair Display",Didot,"Bodoni MT",serif;
+  --corsivo:"Alex Brush","Snell Roundhand",cursive;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--nero);color:var(--chiaro);font:500 1.125rem/1.5 "Archivo Narrow","Arial Narrow",sans-serif;overflow-x:hidden;font-variant-numeric:lining-nums}
+img{display:block;height:auto}
+.logo,.brindisi,footer img{mix-blend-mode:lighten}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--oro-chiaro);outline-offset:3px}
+h1,h2{font-family:var(--titoli);line-height:1.05;text-wrap:balance}
+ul,ol{list-style:none;padding:0}
+
+.bottone{display:inline-block;padding:.85em 1.5em;border:2px solid var(--oro);background:var(--oro);color:var(--nero);font:700 1.125rem/1.2 "Archivo Narrow","Arial Narrow",sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.bottone:hover{background:var(--oro-chiaro);border-color:var(--oro-chiaro)}
+
+/* Apertura */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);min-height:min(100svh,60rem);overflow:hidden}
+.fuochi{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.brindisi{position:absolute;left:0;bottom:0;width:auto;height:100%;max-width:44vw;object-fit:cover;object-position:0 70%}
+.hero-testo{position:relative;grid-column:2;align-self:center;padding:2rem var(--lato) 3rem 1rem}
+.logo{width:112px;margin-bottom:1.5rem}
+h1{font-weight:600}
+.oro{display:block;font-size:clamp(3rem,7.9vw,7.6rem);line-height:1;text-transform:uppercase;letter-spacing:-.01em;color:var(--oro);background:linear-gradient(176deg,#fbe9a9 12%,#e2ab45 42%,#b67a22 56%,#f5d57d 74%,#c98d31 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.corsivo{display:block;margin:-.34em 0 0 1.1em;padding-right:.2em;font:400 clamp(3.75rem,8.6vw,8.5rem)/1 var(--corsivo);color:var(--oro-chiaro);text-shadow:0 0 .12em var(--nero),0 0 .3em var(--nero)}
+.quando{margin-top:1.5rem;font-size:clamp(1.25rem,1.7vw,1.6rem);line-height:1.4}
+.azioni{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2rem}
+.link{font-weight:700;padding:.5em 0}
+
+/* Menù */
+.menu{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:3rem clamp(2rem,7vw,7rem);max-width:84rem;margin:auto;padding:clamp(4rem,9vw,8rem) var(--lato)}
+.menu h2{font-size:clamp(2.5rem,4.6vw,4.25rem);font-weight:500;color:var(--oro)}
+.menu-testata{position:sticky;top:3rem;align-self:start}
+.cornice{max-width:24rem;margin-top:2.5rem;padding:1rem 1.25rem;text-align:center;border:22px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90' width='90' height='90' fill='none' stroke='%23dba543'%3E%3Cpath stroke-width='2' d='M20 2H70A18 18 0 0 0 88 20V70A18 18 0 0 0 70 88H20A18 18 0 0 0 2 70V20A18 18 0 0 0 20 2Z'/%3E%3C/svg%3E") 30/30px stretch}
+.cornice p+p{margin-top:.6rem}
+.cornice-titolo{font:600 1.35rem/1.2 var(--titoli)}
+.cornice .prezzo{margin:0;font:700 clamp(4rem,6vw,5.25rem)/1.1 var(--titoli);color:var(--oro);white-space:nowrap}
+.cornice strong{color:var(--oro-chiaro)}
+.portate{display:grid;gap:clamp(2.75rem,5vw,4.5rem)}
+.portate h3{font:400 clamp(3rem,4.4vw,4rem)/1 var(--corsivo);color:var(--oro)}
+.scelta,.sorbetto{color:var(--oro-chiaro)}
+.portate ul{display:grid;gap:.8rem;margin-top:.9rem}
+.portate li{font:500 clamp(1.35rem,1.9vw,1.75rem)/1.3 var(--titoli);max-width:30ch;text-wrap:pretty}
+.sorbetto{margin-top:1.2rem}
+
+/* Prenotazione */
+.prenota{background:var(--oro);color:var(--nero)}
+.prenota :focus-visible{outline-color:var(--nero)}
+.prenota-interno{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem clamp(2rem,7vw,7rem);max-width:84rem;margin:auto;padding:clamp(4rem,8vw,7rem) var(--lato)}
+.prenota h2{font-size:clamp(2.25rem,4vw,3.75rem);font-weight:600}
+.prenota h2 span{display:block;font-size:2.6em;line-height:1;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.condizioni ol{display:grid;gap:.9rem;margin:2rem 0;counter-reset:passo;font-size:1.25rem;max-width:30rem}
+.condizioni li{display:grid;grid-template-columns:2.25rem 1fr;align-items:baseline;counter-increment:passo}
+.condizioni li::before{content:counter(passo);font:700 1.75rem/1 var(--titoli)}
+.condizioni p a{font-weight:700;white-space:nowrap}
+form{display:grid;gap:1.25rem;align-content:start}
+.coppia{display:grid;grid-template-columns:3fr 2fr;gap:1.25rem}
+.campo{display:grid;gap:.35rem;align-content:start}
+.campo label{font-weight:700}
+.campo label span{font-weight:500}
+input,textarea{width:100%;padding:.75rem .85rem;border:2px solid var(--nero);border-radius:0;background:#fdf3dc;color:var(--nero);font:inherit}
+textarea{resize:vertical}
+.consenso{display:grid;grid-template-columns:1.5rem 1fr;gap:.75rem;cursor:pointer}
+.consenso input{width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--nero)}
+.invio{display:flex;flex-wrap:wrap;gap:.75rem}
+.scuro{flex:1 1 13rem;background:var(--nero);border-color:var(--nero);color:var(--oro-chiaro)}
+.scuro:hover{background:#2b2010;border-color:#2b2010}
+.contorno{flex:1 1 10rem;background:transparent;border-color:var(--nero)}
+.contorno:hover{background:var(--nero);border-color:var(--nero);color:var(--oro-chiaro)}
+.esito:empty{display:none}
+.esito{font-weight:700}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2.5rem;max-width:84rem;margin:auto;padding:3.5rem var(--lato)}
+address{font-style:normal;line-height:1.7}
+address strong{color:var(--oro)}
+
+@media (max-width:1000px){
+  .hero{display:block;min-height:0}
+  .hero-testo{padding:1.5rem var(--lato) 0;text-align:center}
+  .logo{width:96px;margin:0 auto 1.25rem}
+  .oro{font-size:clamp(2.25rem,13vw,7rem)}
+  .corsivo{margin:-.2em 0 0;padding:0;font-size:clamp(3.25rem,18vw,8rem)}
+  .quando{margin-top:1rem}
+  .azioni{justify-content:center;margin-top:1.5rem}
+  .brindisi{position:relative;display:block;width:100%;max-width:34rem;height:auto;margin:1rem auto 0}
+  .hero{display:flex;flex-direction:column}
+  .hero-testo{order:-1;align-self:stretch}
+  .menu,.prenota-interno{grid-template-columns:minmax(0,1fr)}
+  .menu-testata{position:static}
+  .cornice{max-width:28rem}
+}
+@media (min-width:545px) and (max-width:1000px){
+  .brindisi{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bottone{transition:none}}
+.cornice .prezzo,.condizioni li::before{font-variant-numeric:lining-nums}
